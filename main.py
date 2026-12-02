@@ -25,7 +25,7 @@ latest = [0.0 for _  in regs]
 app = dash.Dash(__name__)
 
 app.layout = html.Div([
-        html.H2("Energibalans"),
+        html.H2("Energimätare"),
         dcc.Graph(id="live-sensor-graph"),
         dcc.Interval(
                 id="interval-component",
