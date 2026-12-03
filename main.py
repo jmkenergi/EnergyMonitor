@@ -22,10 +22,10 @@ times = deque(maxlen=MAX_POINTS)
 values = [deque(maxlen=MAX_POINTS) for _ in regs]
 latest = [0.0 for _  in regs]
 
-app = dash.Dash(__name__)
+app = dash.Dash(__name__ + ": ENERGIMÄTARE")
 
 app.layout = html.Div([
-        html.H2("Energimätare"),
+        html.H2("Mätvärden"),
         dcc.Graph(id="live-sensor-graph"),
         dcc.Interval(
                 id="interval-component",
