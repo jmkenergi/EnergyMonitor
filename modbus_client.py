@@ -69,13 +69,17 @@ if __name__ == "__main__":
                     level=logging.INFO)
     n = 0
     while 1:
-        data = read_raw_multi(regs)
-        d = convert(regs, data)
-        for i in range(len(regs)):
-            logging.info(f"{regs[i].reg}: {regs[i].name} {data[i].registers} {d[i]}")
-        t = f"{n}:    "
-        for i in range(len(data)):
-            t += f"{regs[i].name}: {d[i]}  "
-        print(t)
+        try:
+            data = read_raw_multi(regs)
+            d = convert(regs, data)
+            for i in range(len(regs)):
+                logging.info(f"{regs[i].reg}: {regs[i].name} {data[i].registers} {d[i]}")
+            t = f"{n}:    "
+            for i in range(len(data)):
+                t += f"{regs[i].name}: {d[i]}  "
+            print(t)
+        except Exception as e:
+            print(e)
+            logging.error(e)
         n += 1
         sleep(5)
