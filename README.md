@@ -7,7 +7,7 @@ Script för loggning/validering/monitorering av energimätare.
 ```
 
 ## Använd
-`modbus_client.py` - läser mätaren och skriver log till fil. Felhantering: 
+`modbus_client.py` - läser mätaren och skriver log till fil. Felhantering: Logg.
 
 `main.py` - kör lokal webserver som visar mätvärden i realtid. Felhantering: -10 indikerar invalid mätning:
 
