@@ -61,19 +61,21 @@ if __name__ == "__main__":
     from time import sleep
     from datetime import datetime as dt
     import logging
-    logname = dt.now().isoformat(timespec="seconds") + ".log"
+    import logging.config
+    logging.config.dictConfig({"version": 1, "disable_existing_loggers": True})
+    logname = dt.now().isoformat(timespec="seconds") + ".json"
     logging.basicConfig(filename=logname,
-                    filemode='a',
-                    format='%(asctime)s, %(message)s',
-                    datefmt='%Y-%m-%d %H:%M:%S',
-                    level=logging.INFO)
+                        filemode='a',
+                        format='{"%(asctime)s": %(message)s},',
+                        datefmt='%Y-%m-%d %H:%M:%S',
+                        level=logging.INFO)
+
     n = 0
     while 1:
         try:
             data = read_raw_multi(regs)
             d = convert(regs, data)
-            for i in range(len(regs)):
-                logging.info(f"{regs[i].reg}: {regs[i].name} {data[i].registers} {d[i]}")
+            logging.info(d)
             t = f"{n}:    "
             for i in range(len(data)):
                 t += f"{regs[i].name}: {d[i]}  "
