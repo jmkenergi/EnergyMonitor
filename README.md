@@ -32,3 +32,7 @@ Script för loggning/validering/monitorering av energimätare.
 |     V1          | 30047    | 46     | V     | 10          |
 |     V2          | 30049    | 48     | V     | 10          |
 |     V3          | 30051    | 50     | V     | 10          |
+
+## Analys
+
+Använd `collate.py` för att konvertera mellan olika tidsintervall.
